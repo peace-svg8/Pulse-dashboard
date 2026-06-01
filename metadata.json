@@ -1,0 +1,6 @@
+{
+  "name": "E-Commerce Analytics Dashboard",
+  "description": "A high-performance e-commerce analytics dashboard featuring interactive line charts, sortable data tables, and advanced filtering for products, orders, and inventory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
