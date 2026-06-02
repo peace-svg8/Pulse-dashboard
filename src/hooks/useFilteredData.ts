@@ -11,19 +11,33 @@ export function useFilteredData() {
   const { dateRange } = useDateRange();
   const { startDate, endDate } = dateRange;
 
-  const data = useMemo(() => {
-    const dailyRevenue = getFilteredDailyRevenue(startDate, endDate);
-    const orders = getFilteredOrders(startDate, endDate);
-    const filteredProducts = getFilteredProducts(startDate, endDate);
-    const inventory = getInventoryCatalog();
+  // Each computation is independently memoized so pages that
+  // don't consume certain data don't pay for recomputing it.
 
+  const dailyRevenue = useMemo(
+    () => getFilteredDailyRevenue(startDate, endDate),
+    [startDate, endDate]
+  );
+
+  const orders = useMemo(
+    () => getFilteredOrders(startDate, endDate),
+    [startDate, endDate]
+  );
+
+  const products = useMemo(
+    () => getFilteredProducts(startDate, endDate),
+    [startDate, endDate]
+  );
+
+  const inventory = useMemo(() => getInventoryCatalog(), []);
+
+  const summary = useMemo(() => {
     // Secondary metrics calculations
     const totalRevenue = dailyRevenue.reduce((acc, curr) => acc + curr.revenue, 0);
     const totalOrders = orders.length;
     const averageOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
 
     // Last period comparison computation for delta percentage.
-    // Let's compute duration in days of current interval
     const startObj = new Date(startDate);
     const endObj = new Date(endDate);
     const diffTime = Math.abs(endObj.getTime() - startObj.getTime());
@@ -51,23 +65,24 @@ export function useFilteredData() {
     const aovDelta = prevAov > 0 ? ((averageOrderValue - prevAov) / prevAov) * 100 : 0;
 
     return {
-      dailyRevenue,
-      orders,
-      products: filteredProducts,
-      inventory,
-      summary: {
-        totalRevenue,
-        totalOrders,
-        averageOrderValue,
-        prevTotalRevenue,
-        prevTotalOrders,
-        prevAov,
-        revenueDelta,
-        ordersDelta,
-        aovDelta
-      }
+      totalRevenue,
+      totalOrders,
+      averageOrderValue,
+      prevTotalRevenue,
+      prevTotalOrders,
+      prevAov,
+      revenueDelta,
+      ordersDelta,
+      aovDelta
     };
-  }, [startDate, endDate]);
+  }, [dailyRevenue, orders, startDate, endDate]);
 
-  return data;
+  return {
+    dailyRevenue,
+    orders,
+    products,
+    inventory,
+    summary
+  };
 }
+

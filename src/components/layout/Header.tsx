@@ -15,6 +15,10 @@ export function Header() {
         return 'Sales & Orders';
       case '/inventory':
         return 'Inventory & Logistics';
+      case '/customers':
+        return 'Customer Demographics';
+      case '/settings':
+        return 'Platform Settings';
       default:
         return 'E-Commerce Analytics';
     }
@@ -30,6 +34,10 @@ export function Header() {
         return 'Track transaction records, volumes, and fulfillment states.';
       case '/inventory':
         return 'Manage catalog stock levels, low item alerts, and values.';
+      case '/customers':
+        return 'Analyze customer behavior, retention, and lifetime value.';
+      case '/settings':
+        return 'Configure your application preferences and profile.';
       default:
         return 'Overview of performance.';
     }

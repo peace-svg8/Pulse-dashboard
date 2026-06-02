@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { BarChart3, ShoppingBag, ShoppingCart, Package } from 'lucide-react';
+import { BarChart3, ShoppingBag, ShoppingCart, Package, Users, Settings } from 'lucide-react';
 
 export function BottomNav() {
   const navItems = [
@@ -7,6 +7,8 @@ export function BottomNav() {
     { path: '/products', label: 'Products', icon: ShoppingBag },
     { path: '/orders', label: 'Orders', icon: ShoppingCart },
     { path: '/inventory', label: 'Inventory', icon: Package },
+    { path: '/customers', label: 'Customers', icon: Users },
+    { path: '/settings', label: 'Settings', icon: Settings },
   ];
 
   return (

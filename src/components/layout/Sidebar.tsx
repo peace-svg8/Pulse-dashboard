@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { BarChart3, ShoppingBag, ShoppingCart, Package, ChevronLeft, ChevronRight, Store } from 'lucide-react';
+import { BarChart3, ShoppingBag, ShoppingCart, Package, ChevronLeft, ChevronRight, Store, Users, Settings } from 'lucide-react';
 
 export function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(() => {
@@ -17,6 +17,8 @@ export function Sidebar() {
     { path: '/products', label: 'Products', icon: ShoppingBag },
     { path: '/orders', label: 'Orders', icon: ShoppingCart },
     { path: '/inventory', label: 'Inventory', icon: Package },
+    { path: '/customers', label: 'Customers', icon: Users },
+    { path: '/settings', label: 'Settings', icon: Settings },
   ];
 
   return (

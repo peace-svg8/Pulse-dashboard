@@ -207,10 +207,14 @@ export function getFilteredProducts(startDate: string, endDate: string): Product
     revenue: 0
   }));
 
+  // Build a Map for O(1) lookups instead of O(n) .find() per item
+  const productsByName = new Map<string, Product>();
+  intervalProducts.forEach(p => productsByName.set(p.name, p));
+
   intervalOrders.forEach(order => {
     if (order.status === 'Cancelled') return;
     order.items.forEach(item => {
-      const p = intervalProducts.find(prod => prod.name === item.productName);
+      const p = productsByName.get(item.productName);
       if (p) {
         p.sales += item.quantity;
         p.revenue += item.price * item.quantity;

@@ -10,6 +10,8 @@ import Overview from './pages/Overview';
 import Products from './pages/Products';
 import Orders from './pages/Orders';
 import Inventory from './pages/Inventory';
+import Customers from './pages/Customers';
+import Settings from './pages/Settings';
 
 export default function App() {
   return (
@@ -32,6 +34,8 @@ export default function App() {
                 <Route path="/products" element={<Products />} />
                 <Route path="/orders" element={<Orders />} />
                 <Route path="/inventory" element={<Inventory />} />
+                <Route path="/customers" element={<Customers />} />
+                <Route path="/settings" element={<Settings />} />
               </Routes>
             </main>
           </div>
